@@ -5,7 +5,7 @@ A single-page practice app for the IAPP Artificial Intelligence Governance Profe
 - 222 questions with an answer key checked against the AIGP Body of Knowledge v2.1 (effective 2 February 2026) and the law, framework or standard each question rests on
 - 41 case-study questions and 12 choose-three questions (no partial credit)
 - A full explanation for every question: why the answer is right, why each other option is wrong, the BoK domain, the source and a confidence rating, with notes on ambiguous or outdated questions
-- Study mode (explanation after each question) and Exam mode (results at the end)
+- Study mode (explanation after each question), Exam mode (results at the end) and Review mode (tap View answer to see the answer and explanation, with no timer and no scoring; it leaves your history, results and rotation untouched)
 - Default session matches the real exam: 100 questions, 165 minutes, weighted to the BoK v2.1 domain ranges
 - Filter by domain or competency (I.A to IV.C) and by pool: not yet answered, missed last time, flagged, case study, choose three, low-confidence answers
 - Smart no-repeat rotation per domain, with adaptive selection that favours questions you have missed or flagged
