@@ -41,7 +41,7 @@ h2,h3,h4{margin-top:0}.section-title{font-size:20px;margin:0 0 16px}
 label{font-size:13px;font-weight:770;color:#344054}
 select,input[type=number]{width:100%;border:1px solid #cbd2dc;background:#fff;border-radius:10px;padding:11px 12px;color:var(--ink);outline:none;font-size:16px;min-height:46px}
 select:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(122,24,39,.12)}
-.segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.segmented button{border:1px solid var(--line);background:#fff;padding:10px;border-radius:10px;font-weight:790;color:#475467;min-height:46px}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:8px}.segmented button{border:1px solid var(--line);background:#fff;padding:10px;border-radius:10px;font-weight:790;color:#475467;min-height:46px}
 .segmented button.active{background:var(--brand-soft);border-color:#d58c98;color:var(--brand-dark)}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
 .toggle-row small{display:block;color:var(--muted);margin-top:2px}.switch{position:relative;width:46px;height:26px;flex:none}.switch input{opacity:0;width:0;height:0}
@@ -76,7 +76,6 @@ select:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(122
 .option.wrong-answer{border-color:#e08b84;background:var(--danger-soft)}.option.wrong-answer .letter{background:var(--danger);color:#fff}.option.wrong-answer .option-tag{color:var(--danger)}
 .option:disabled{cursor:default;opacity:1}
 .feedback{margin-top:15px;padding:15px;border-radius:12px}.feedback.good{background:var(--success-soft);border:1px solid #a6e0c2}.feedback.bad{background:var(--danger-soft);border:1px solid #f3b9b5}
-.feedback.info{background:#eef4ff;border:1px solid #b2ccff}.mode-note{margin:8px 0 0;font-size:13px;color:#475467}input:disabled{opacity:.5;cursor:not-allowed}@media(max-width:620px){.segmented{grid-template-columns:1fr}}
 .feedback h4{margin:0 0 11px}.feedback p{margin:6px 0;font-size:15px}
 .why-list{margin:6px 0 10px;padding:0;list-style:none}.why-list li{margin:0 0 6px;padding-left:26px;text-indent:-26px;font-size:15px}.why-list b{display:inline-block;width:26px;text-indent:0}
 .meta{margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,.09);font-size:14px;color:#344054}.meta p{margin:4px 0;font-size:14px}
@@ -86,7 +85,7 @@ select:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(122
 .progress-line{height:8px;background:#eaecf0;border-radius:999px;overflow:hidden;margin:10px 0 8px}.progress-line span{display:block;height:100%;background:var(--brand);transition:width .2s}
 .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.mini-stat{background:#f8fafc;border:1px solid #eaecf0;border-radius:10px;padding:10px;text-align:center}.mini-stat strong{display:block;font-size:18px}.mini-stat small{color:var(--muted)}
 .question-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:420px;overflow:auto}.nav-q{height:40px;border-radius:9px;border:1px solid var(--line);background:#fff;color:#475467;font-weight:780;position:relative}
-.nav-q.current{outline:2px solid var(--brand);outline-offset:1px;color:var(--brand)}.nav-q.answered{background:#eef4ff;border-color:#b2ccff;color:#1849a9}.nav-q.right{background:#ecfdf3;border-color:#a6e0c2;color:#067647}.nav-q.wrong{background:var(--danger-soft);border-color:#f3b9b5;color:var(--danger)}.nav-q.viewed{background:#f2f4f7;border-color:#98a2b3;color:#344054}.nav-q.flagged:after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#f79009}
+.nav-q.current{outline:2px solid var(--brand);outline-offset:1px;color:var(--brand)}.nav-q.answered{background:#eef4ff;border-color:#b2ccff;color:#1849a9}.nav-q.right{background:#ecfdf3;border-color:#a6e0c2;color:#067647}.nav-q.wrong{background:var(--danger-soft);border-color:#f3b9b5;color:var(--danger)}.nav-q.flagged:after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#f79009}
 .mobile-nav-toggle{display:none}
 .result-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-weight:850;font-size:14px;margin:6px 0 4px}
 .result-badge.pass{background:#dcfce7;color:#166534}.result-badge.fail{background:#fee2e2;color:#991b1b}
@@ -181,8 +180,7 @@ select:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(122
         </div>
         <div class="field full">
           <label>Feedback mode</label>
-          <div class="segmented" id="modeSeg"><button type="button" data-value="study" class="active">Study: explanation after each question</button><button type="button" data-value="exam">Exam: results at the end</button><button type="button" data-value="review">Review: view answers, no scoring</button></div>
-          <p id="modeNote" class="mode-note hidden">Review mode has no timer and no score. Tap View answer to see the answer and explanation. It does not change your answer history, results or rotation.</p>
+          <div class="segmented" id="modeSeg"><button type="button" data-value="study" class="active">Study: explanation after each question</button><button type="button" data-value="exam">Exam: results at the end</button></div>
         </div>
         <div class="field full">
           <div class="toggle-row">
@@ -375,7 +373,7 @@ function adaptivePick(cands, count){
   const L = getLearning();
   return cands.map(q => { const s = L[q.n] || {}; return {q, score: (s.incorrect || 0) * 5 + (s.flagged ? 2 : 0) - (s.correct || 0) * .35 + Math.random() * .8}; }).sort((a, b) => b.score - a.score).slice(0, count).map(x => x.q);
 }
-function smartSelect(dom, count, peek){
+function smartSelect(dom, count){
   if (!count) return [];
   const pool = eligible().filter(q => top(q.d) === dom), rot = read(K.rot, {}), key = filterKey() + "|dom:" + dom, rec = rot[key] || {cycle:1, seen:[]}, ids = new Set(pool.map(q => q.n));
   rec.seen = rec.seen.filter(n => ids.has(n));
@@ -384,7 +382,7 @@ function smartSelect(dom, count, peek){
   if (count >= pool.length) { sel = shuffle(pool); rec.cycle++; rec.seen = []; }
   else if (unseen.length >= count) { sel = adaptivePick(unseen, count); rec.seen = [...new Set([...rec.seen, ...sel.map(q => q.n)])]; }
   else { sel = [...unseen]; rec.cycle++; const more = adaptivePick(pool.filter(q => !sel.includes(q)), count - sel.length); sel.push(...more); rec.seen = more.map(q => q.n); }
-  if (!peek) { rot[key] = rec; write(K.rot, rot); } return sel;
+  rot[key] = rec; write(K.rot, rot); return sel;
 }
 
 /* ---------- home ---------- */
@@ -400,8 +398,6 @@ function buildSelectors(){
   const prefs = read(K.prefs, null);
   if (prefs) { ["weighting","domainSelect","poolSelect","questionCount","minutes","target"].forEach(id => { if (prefs[id] !== undefined) $(id).value = prefs[id]; }); $("shuffleOptions").checked = prefs.shuffle !== false; if (prefs.mode) { settings.mode = prefs.mode; [...$("modeSeg").querySelectorAll("button")].forEach(b => b.classList.toggle("active", b.dataset.value === prefs.mode)); } }
 }
-const MODE_LABEL = {study:"Study", exam:"Exam", review:"Review"};
-function updateModeUI(){ const rv = settings.mode === "review"; $("modeNote").classList.toggle("hidden", !rv); $("minutes").disabled = rv; $("target").disabled = rv; $("startBtn").textContent = rv ? "Start review" : "Start session"; }
 function savePrefs(){ const p = {mode: settings.mode, shuffle: $("shuffleOptions").checked}; ["weighting","domainSelect","poolSelect","questionCount","minutes","target"].forEach(id => { p[id] = $(id).value; }); try { localStorage.setItem(K.prefs, JSON.stringify(p)); } catch (e) {} }
 function updateHome(){
   const el = eligible(), count = requestedCount(), alloc = allocate(count);
@@ -426,7 +422,7 @@ function updateHome(){
   $("resumeBtn").classList.toggle("hidden", !act);
   if (act) $("resumeBtn").textContent = "Resume saved session: question " + (act.current + 1) + " of " + act.order.length;
   $("headerStatus").textContent = answered.length + " of 222 answered";
-  $("mobileSecondBtn").textContent = act ? "Resume session" : (settings.mode === "review" ? "Start review" : "Start session");
+  $("mobileSecondBtn").textContent = act ? "Resume session" : "Start session";
 }
 function showScreen(name){ ["homeScreen","sessionScreen","resultScreen"].forEach(id => $(id).classList.toggle("hidden", id !== name)); window.scrollTo({top:0}); }
 function goHome(){ if (state && !state.finished) saveActive(); stopTimer(); state = null; showScreen("homeScreen"); updateHome(); }
@@ -439,10 +435,10 @@ function buildSession(nums){
 function startSession(customNums){
   let nums;
   if (customNums) nums = shuffle(customNums);
-  else { const alloc = allocate(requestedCount()); nums = shuffle(DOMS.flatMap(k => smartSelect(k, alloc[k], settings.mode === "review")).map(q => q.n)); }
+  else { const alloc = allocate(requestedCount()); nums = shuffle(DOMS.flatMap(k => smartSelect(k, alloc[k])).map(q => q.n)); }
   if (!nums.length) { dialog("No questions match this selection.", "OK"); return; }
   savePrefs();
-  const mins = (customNums || settings.mode === "review") ? 0 : Math.max(0, Number($("minutes").value) || 0);
+  const mins = customNums ? 0 : Math.max(0, Number($("minutes").value) || 0);
   const scope = customNums ? "Retake of missed questions" : ($("domainSelect").value === "all" ? "All domains" : ($("domainSelect").value.includes(".") ? $("domainSelect").value : "Domain " + $("domainSelect").value)) + ($("poolSelect").value !== "all" ? ", " + $("poolSelect").selectedOptions[0].textContent.toLowerCase() : "");
   state = {order: buildSession(nums), current:0, mode: settings.mode, responses:{}, checked:{}, startedAt: Date.now(), duration: mins * 60, elapsed:0, target: Math.min(100, Math.max(1, Number($("target").value) || 75)), scope, finished:false};
   saveActive(); showScreen("sessionScreen"); startTimer(); renderQuestion();
@@ -461,33 +457,29 @@ function tick(){
 }
 function isFlagged(n){ const s = getLearning()[n]; return !!(s && s.flagged); }
 function renderQuestion(){
-  const i = state.current, it = state.order[i], q = BY[it.n], sel = state.responses[i] || [], checked = !!state.checked[i], reveal = state.mode !== "exam" && checked, rv = state.mode === "review", need = q.a.length, type = typeOf(q);
+  const i = state.current, it = state.order[i], q = BY[it.n], sel = state.responses[i] || [], checked = !!state.checked[i], reveal = state.mode === "study" && checked, need = q.a.length, type = typeOf(q);
   $("questionNumber").textContent = "Question " + (i + 1) + " of " + state.order.length;
   $("questionType").className = "pill " + type; $("questionType").textContent = TYPE_LABEL[type];
   $("questionDomain").textContent = "Domain " + q.d;
   $("questionFlag").classList.toggle("hidden", !isFlagged(q.n)); $("flagBtn").textContent = isFlagged(q.n) ? "Unflag question" : "Flag question";
   $("questionTitle").textContent = q.c !== null ? BANK.titles[q.c] : (type === "multi" ? "Choose three" : "Bank question " + q.n);
   $("questionContent").innerHTML = (q.c !== null ? '<details class="scenario-context" open><summary>Case study context</summary><div class="scenario-body">' + BANK.cases[q.c].map(p => "<p>" + esc(p) + "</p>").join("") + "</div></details>" : "") + q.q.map(p => '<p class="question-text">' + esc(p) + "</p>").join("");
-  $("questionPrompt").textContent = rv ? (need > 1 ? "Choose three. Pick answers if you like, then tap View answer. Nothing is scored." : "Pick an answer if you like, then tap View answer. Nothing is scored.") : (need > 1 ? "Select THREE answers. No partial credit." : "Select the BEST answer.");
+  $("questionPrompt").textContent = need > 1 ? "Select THREE answers. No partial credit." : "Select the BEST answer.";
   const opts = Object.fromEntries(q.o.map(o => [o[0], o[1]]));
   $("options").innerHTML = it.order.map(L => {
     let cls = "option", tag = "";
     if (sel.includes(L)) cls += " selected";
-    if (reveal && q.a.includes(L)) { cls += " correct-answer"; tag = sel.includes(L) ? (rv ? "Correct, your pick" : "Correct, your answer") : "Correct answer"; }
-    else if (reveal && sel.includes(L)) { cls += " wrong-answer"; tag = rv ? "Your pick" : "Your answer"; }
+    if (reveal && q.a.includes(L)) { cls += " correct-answer"; tag = sel.includes(L) ? "Correct, your answer" : "Correct answer"; }
+    else if (reveal && sel.includes(L)) { cls += " wrong-answer"; tag = "Your answer"; }
     return '<button type="button" class="' + cls + '" data-l="' + L + '"' + (reveal ? " disabled" : "") + ' aria-pressed="' + sel.includes(L) + '"><span class="letter">' + L + '</span><span><span class="option-text">' + opts[L].map(esc).join("<br>") + "</span>" + (tag ? '<span class="option-tag">' + tag + "</span>" : "") + "</span></button>";
   }).join("");
-  $("feedbackSlot").innerHTML = reveal ? (rv ? answerHtml(q) : feedbackHtml(q, sel)) : "";
+  $("feedbackSlot").innerHTML = reveal ? feedbackHtml(q, sel) : "";
   $("prevBtn").disabled = i === 0;
   $("nextBtn").disabled = i === state.order.length - 1;
-  $("checkBtn").classList.toggle("hidden", state.mode === "exam" || checked); $("checkBtn").textContent = rv ? "View answer" : "Check answer";
+  $("checkBtn").classList.toggle("hidden", state.mode === "exam" || checked);
   $("nextBtn").classList.toggle("hidden", state.mode === "study" && !checked);
-  $("finishBtn").classList.toggle("hidden", rv ? i < state.order.length - 1 : (state.mode === "study" && i < state.order.length - 1 && !checked)); $("finishBtn").textContent = rv ? "End review" : "Finish session";
+  $("finishBtn").classList.toggle("hidden", state.mode === "study" && i < state.order.length - 1 && !checked);
   renderSidebar(); saveActive();
-}
-function answerHtml(q){
-  const ans = q.a.split(""), multi = ans.length > 1, lab = multi ? ans.slice(0, -1).join(", ") + " and " + ans[ans.length - 1] : q.a;
-  return '<div class="feedback info"><h4>' + (multi ? "Correct answers: " : "Best answer: ") + lab + "</h4>" + explainHtml(q) + "</div>";
 }
 function feedbackHtml(q, sel){
   const good = sameSet(sel, q.a), multi = q.a.length > 1, ans = q.a.split("");
@@ -505,26 +497,25 @@ function explainHtml(q){
 function renderSidebar(){
   const n = state.order.length, answered = Object.values(state.responses).filter(r => r && r.length).length;
   $("progressBar").style.width = ((state.current + 1) / n * 100) + "%";
-  $("progressText").textContent = (MODE_LABEL[state.mode] || "Study") + " mode • " + state.scope;
+  $("progressText").textContent = (state.mode === "exam" ? "Exam" : "Study") + " mode • " + state.scope;
   $("answeredCount").textContent = answered;
   $("flaggedCount").textContent = state.order.filter(it => isFlagged(it.n)).length;
   $("questionNav").innerHTML = state.order.map((it, i) => {
     const r = state.responses[i] || [], q = BY[it.n];
     let cls = "nav-q";
-    if (state.mode === "study" && state.checked[i]) cls += sameSet(r, q.a) ? " right" : " wrong"; else if (state.mode === "review" && state.checked[i]) cls += " viewed"; else if (r.length) cls += " answered";
+    if (state.mode === "study" && state.checked[i]) cls += sameSet(r, q.a) ? " right" : " wrong"; else if (r.length) cls += " answered";
     if (i === state.current) cls += " current"; if (isFlagged(it.n)) cls += " flagged";
     return '<button type="button" class="' + cls + '" data-i="' + i + '" aria-label="Question ' + (i + 1) + '">' + (i + 1) + "</button>";
   }).join("");
 }
 function selectAnswer(L){
-  if (!state || state.finished || (state.mode !== "exam" && state.checked[state.current])) return;
+  if (!state || state.finished || (state.mode === "study" && state.checked[state.current])) return;
   const q = BY[state.order[state.current].n]; let r = state.responses[state.current] || [];
   if (q.a.length > 1) r = r.includes(L) ? r.filter(x => x !== L) : (r.length < q.a.length ? [...r, L] : r); else r = [L];
   state.responses[state.current] = r; renderQuestion();
 }
 function checkAnswer(force){
   const i = state.current, q = BY[state.order[i].n], r = state.responses[i] || [];
-  if (state.mode === "review") { state.checked[i] = true; renderQuestion(); return; }
   if (!force && r.length < q.a.length) { dialog(r.length ? "Only " + r.length + " of " + q.a.length + " answers are selected. Check anyway?" : "No answer is selected. Check this question anyway?", "Check anyway", () => checkAnswer(true)); return; }
   state.checked[i] = true; learn(q.n, sameSet(r, q.a)); renderQuestion();
 }
@@ -536,7 +527,6 @@ function navigate(d){
 function toggleFlag(){ const n = state.order[state.current].n; setFlag(n, !isFlagged(n)); renderQuestion(); }
 function finishSession(timeUp){
   if (!state || state.finished) return;
-  if (state.mode === "review") { dialog("End this review session? Nothing is scored or added to your history.", "End review", () => { stopTimer(); write(K.active, null); state = null; goHome(); }); return; }
   if (!timeUp) {
     const blank = state.mode === "exam" ? state.order.filter((it, i) => !(state.responses[i] || []).length).length : 0;
     const unchecked = state.mode === "study" ? state.order.filter((it, i) => !state.checked[i]).length : 0;
@@ -599,15 +589,15 @@ function dialog(msg, okLabel, onOk){
 function updateMobileNav(){
   const scr = !$("sessionScreen").classList.contains("hidden") ? "session" : !$("resultScreen").classList.contains("hidden") ? "result" : "home";
   const last = state && state.order && state.current === state.order.length - 1;
-  $("mobileSecondBtn").textContent = scr === "session" ? (state && state.mode !== "exam" && !state.checked[state.current] ? (state.mode === "review" ? "View answer" : "Check answer") : (last ? (state && state.mode === "review" ? "End review" : "Finish") : "Next")) : scr === "result" ? "New session" : (read(K.active, null) ? "Resume session" : (settings.mode === "review" ? "Start review" : "Start session"));
+  $("mobileSecondBtn").textContent = scr === "session" ? (state && state.mode === "study" && !state.checked[state.current] ? "Check answer" : (last ? "Finish" : "Next")) : scr === "result" ? "New session" : (read(K.active, null) ? "Resume session" : "Start session");
 }
 
 /* ---------- events ---------- */
-buildSelectors(); updateModeUI(); updateHome();
+buildSelectors(); updateHome();
 ["weighting","domainSelect","poolSelect"].forEach(id => $(id).addEventListener("change", () => { savePrefs(); updateHome(); }));
 $("questionCount").addEventListener("change", () => { const n = requestedCount(); $("minutes").value = Math.round(n * 1.65); savePrefs(); updateHome(); });
 ["minutes","target","shuffleOptions"].forEach(id => $(id).addEventListener("change", savePrefs));
-$("modeSeg").addEventListener("click", e => { const b = e.target.closest("button[data-value]"); if (!b) return; [...$("modeSeg").querySelectorAll("button")].forEach(x => x.classList.toggle("active", x === b)); settings.mode = b.dataset.value; updateModeUI(); savePrefs(); });
+$("modeSeg").addEventListener("click", e => { const b = e.target.closest("button[data-value]"); if (!b) return; [...$("modeSeg").querySelectorAll("button")].forEach(x => x.classList.toggle("active", x === b)); settings.mode = b.dataset.value; savePrefs(); });
 $("startBtn").addEventListener("click", () => { if (read(K.active, null)) dialog("Starting a new session replaces your saved session. Continue?", "Start new session", () => { write(K.active, null); startSession(); }); else startSession(); });
 $("resumeBtn").addEventListener("click", resumeSession);
 $("resetRotationBtn").addEventListener("click", () => dialog("Reset the no-repeat rotation for the current domain and pool selection?", "Reset rotation", () => { const r = read(K.rot, {}); Object.keys(r).filter(k => k.startsWith(filterKey() + "|")).forEach(k => delete r[k]); write(K.rot, r); updateHome(); }));
@@ -629,7 +619,7 @@ $("newSessionBtn").addEventListener("click", goHome);
 $("homeBtn").addEventListener("click", goHome);
 $("mobileHomeBtn").addEventListener("click", goHome);
 $("mobileSecondBtn").addEventListener("click", () => {
-  if (!$("sessionScreen").classList.contains("hidden") && state) { if (state.mode !== "exam" && !state.checked[state.current]) checkAnswer(false); else if (state.current < state.order.length - 1) navigate(1); else finishSession(false); }
+  if (!$("sessionScreen").classList.contains("hidden") && state) { if (state.mode === "study" && !state.checked[state.current]) checkAnswer(false); else if (state.current < state.order.length - 1) navigate(1); else finishSession(false); }
   else if (!$("resultScreen").classList.contains("hidden")) goHome();
   else if (read(K.active, null)) resumeSession(); else startSession();
 });
@@ -641,7 +631,7 @@ document.addEventListener("keydown", e => {
   const k = e.key.toUpperCase(), q = BY[state.order[state.current].n];
   if (/^[A-E]$/.test(k) && q.o.some(o => o[0] === k)) { selectAnswer(k); e.preventDefault(); }
   else if (k === "F") { toggleFlag(); e.preventDefault(); }
-  else if (e.key === "Enter") { if (state.mode !== "exam" && !state.checked[state.current]) checkAnswer(false); else if (state.current < state.order.length - 1) navigate(1); e.preventDefault(); }
+  else if (e.key === "Enter") { if (state.mode === "study" && !state.checked[state.current]) checkAnswer(false); else if (state.current < state.order.length - 1) navigate(1); e.preventDefault(); }
   else if (e.key === "ArrowRight") navigate(1);
   else if (e.key === "ArrowLeft") navigate(-1);
 });
